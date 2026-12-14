@@ -25,9 +25,6 @@ class TestPacketSizeSeqCountMode:
         with reader as input_handle:
             for seq_packet in input_handle:
                 assert len(seq_packet) == packet_size
-            # end for
-        # end with
-    # end def
 
 
     def test_packet_size_is_multiple(self, some_plain_fasta_fpath : str):
@@ -44,9 +41,6 @@ class TestPacketSizeSeqCountMode:
         with reader as input_handle:
             for seq_packet in input_handle:
                 assert len(seq_packet) == packet_size
-            # end for
-        # end with
-    # end def
 
 
     def test_packet_size_is_not_multiple(self, some_plain_fasta_fpath : str):
@@ -67,12 +61,9 @@ class TestPacketSizeSeqCountMode:
                 packet_sizes_obtained.append(
                     len(seq_packet)
                 )
-            # end for
-        # end with
 
         packet_sizes_expected = [3, 3, 2]
         assert packet_sizes_expected == packet_sizes_obtained
-    # end def
 
 
     def test_packet_size_more_than_num_seqs(self, some_plain_fasta_fpath : str):
@@ -88,11 +79,9 @@ class TestPacketSizeSeqCountMode:
 
         with reader as input_handle:
             seq_packets = [p for p in input_handle]
-        # end with
 
         assert len(seq_packets) == 1
         assert len(next(iter(seq_packets))) == 8 # total num of seqs in the test input file
-    # end def
 
 
     def test_packet_size_skip_n_first_seqs(self, some_plain_fasta_fpath : str):
@@ -118,12 +107,9 @@ class TestPacketSizeSeqCountMode:
                 packet_sizes_obtained.append(
                     len(seq_packet)
                 )
-            # end for
-        # end with
 
         packet_sizes_expected = [3, 2,]
         assert packet_sizes_expected == packet_sizes_obtained
-    # end def
 
 
     def test_packet_size_multiple_files_is_multiple(self,
@@ -148,12 +134,9 @@ class TestPacketSizeSeqCountMode:
                 packet_sizes_obtained.append(
                     len(seq_packet)
                 )
-            # end for
-        # end with
 
         packet_sizes_expected = [4, 4, 4, 3]
         assert packet_sizes_expected == packet_sizes_obtained
-    # end def
 
 
     def test_packet_size_multiple_files_is_not_multiple(self,
@@ -178,13 +161,9 @@ class TestPacketSizeSeqCountMode:
                 packet_sizes_obtained.append(
                     len(seq_packet)
                 )
-            # end for
-        # end with
 
         packet_sizes_expected = [3, 3, 2, 3, 3, 1]
         assert packet_sizes_expected == packet_sizes_obtained
-    # end def
-# end class
 
 
 class TestPacketSizeSumSeqLenMode:
@@ -219,12 +198,9 @@ class TestPacketSizeSumSeqLenMode:
                 packet_sizes_obtained.append(
                     len(seq_packet)
                 )
-            # end for
-        # end with
 
         packet_sizes_expected = [3, 2, 2, 1]
         assert packet_sizes_expected == packet_sizes_obtained
-    # end def
 
 
     def test_packet_size_with_max_seq_len(self,
@@ -251,13 +227,9 @@ class TestPacketSizeSumSeqLenMode:
                 )
                 max_seq_len_observed = get_max_seq_len(seq_packet)
                 assert max_seq_len_observed <= max_seq_len
-            # end for
-        # end with
 
         packet_sizes_expected = [3, 3, 2]
         assert packet_sizes_expected == packet_sizes_obtained
-    # end def
-# end class
 
 
 def get_max_seq_len(seq_packet: Sequence[SeqRecord]):
@@ -267,4 +239,3 @@ def get_max_seq_len(seq_packet: Sequence[SeqRecord]):
             seq_packet
         )
     )
-# end def

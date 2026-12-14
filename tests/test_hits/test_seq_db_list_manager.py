@@ -26,9 +26,7 @@ def empty_classif_dir_path() -> str:
     )
     if not os.path.isdir(dirpath):
         os.makedirs(dirpath)
-    # end if
     return dirpath
-# end def
 
 @pytest.fixture
 def non_empty_classif_dir_path() -> str:
@@ -38,7 +36,6 @@ def non_empty_classif_dir_path() -> str:
         'non_empty_classif_dir'
     )
     return dirpath
-# end def
 
 @pytest.fixture
 def tmp_classif_dir_path() -> str:
@@ -49,9 +46,7 @@ def tmp_classif_dir_path() -> str:
     )
     if not os.path.isdir(dirpath):
         os.makedirs(dirpath)
-    # end if
     return dirpath
-# end def
 
 
 
@@ -69,7 +64,6 @@ def some_align_result() -> AlignResult:
         avg_quality=6.8,
         accuracy=98.7
     )
-# end def
 
 # <<< Fixtures <<<
 
@@ -84,9 +78,6 @@ def empty_dir(dir_path : str):
             shitil.rmtree(path)
         else:
             assert False, 'Cannot remove file. Invalid type: {}'.format(path)
-        # end if
-    # end for
-# end def
 
 # <<< Auxiliary function <<<
 
@@ -99,13 +90,11 @@ class TestSeqDbListManager:
         manager = SeqDbListManager(tmp_classif_dir_path)
         assert type(manager.seq_db_dict) == dict
         assert len(manager.seq_db_dict) == 0
-    # end def
 
     def test_read_empty_db(self, empty_classif_dir_path : str):
         manager = SeqDbListManager(empty_classif_dir_path)
         assert type(manager.seq_db_dict) == dict
         assert len(manager.seq_db_dict) == 0
-    # end def
 
     def test_read_non_empty_db(self, non_empty_classif_dir_path : str):
         manager = SeqDbListManager(non_empty_classif_dir_path)
@@ -123,8 +112,6 @@ class TestSeqDbListManager:
             assert type(hit.hit_count) == int
             assert hit.hit_count >= 0
             assert type(hit.replicons_checked) == bool
-        # end for
-    # end def
 
     def test_add_seq_db_record(self,
                      non_empty_classif_dir_path : str,
@@ -148,7 +135,6 @@ class TestSeqDbListManager:
         assert after_len == before_len + 1
         assert after_keys == before_keys | frozenset((some_align_result.hit_accession,))
 
-    # end def
 
 
     def test_increment_hit(self, non_empty_classif_dir_path : str):
@@ -167,7 +153,6 @@ class TestSeqDbListManager:
         observed = manager.seq_db_dict[some_accession].hit_count
 
         assert observed == expected
-    # end def
 
     def test_increment_hit_default(self, non_empty_classif_dir_path : str):
         manager = SeqDbListManager(non_empty_classif_dir_path)
@@ -184,7 +169,6 @@ class TestSeqDbListManager:
         observed = manager.seq_db_dict[some_accession].hit_count
 
         assert observed == expected
-    # end def
 
 
     def test_increment_hit_new_hit(self,
@@ -198,7 +182,6 @@ class TestSeqDbListManager:
 
         hit = manager.seq_db_dict[some_align_result.hit_accession]
         assert hit.hit_count == 1
-    # end def
 
 
     def test_basic_io(self,
@@ -215,5 +198,3 @@ class TestSeqDbListManager:
         assert(
             frozenset(expected.keys()) == frozenset(observed.keys())
         )
-    # end def
-# end class

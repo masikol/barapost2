@@ -26,11 +26,9 @@ class FastqReader(FileReader):
             n_first_skip_dict
         )
         self.phred_offset = phred_offset
-    # end def
 
     def _check_file_end(self, record : Fastq) -> bool:
         return record.header == ''
-    # end def
 
     def _read_single_record(self) -> Fastq:
         header    = self.reader.readline().strip()[1:] # skip the first character
@@ -48,10 +46,8 @@ class FastqReader(FileReader):
 
         if self.max_seq_len != -1:
             seq_record = prune_seq(seq_record, self.max_seq_len)
-        # end if
 
         return seq_record
-    # end def
 
     def _count_records_in_curr_file(self) -> int:
         with self._open_gzipwise(self._curr_file_path) as input_handle:
@@ -60,7 +56,4 @@ class FastqReader(FileReader):
                     1 for line in input_handle.readlines()
                 )
             )
-        # end with
         return line_count // 4
-    # end def
-# end class

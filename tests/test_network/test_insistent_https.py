@@ -13,7 +13,6 @@ def correct_params() -> dict:
         'server'          : 'www.ncbi.nlm.nih.gov',
         'server_path'     : '/nuccore/CP045701.2',
     }
-# end def
 
 @pytest.fixture
 def correct_params_with_args() -> dict:
@@ -22,7 +21,6 @@ def correct_params_with_args() -> dict:
         'server_path'     : '/nuccore/CP045701.2',
         'args'            : {'report': 'gilist', 'format': 'text'},
     }
-# end def
 
 @pytest.fixture
 def incorrect_params1() -> dict:
@@ -30,7 +28,6 @@ def incorrect_params1() -> dict:
         'server'          : 'www.ncbiERROR.nlm.nih.gov',
         'server_path'     : '/nuccore/CP045701.2',
     }
-# end def
 
 
 @pytest.fixture
@@ -39,7 +36,6 @@ def incorrect_params2() -> dict:
         'server'          : 'www.ncbi.nlm.nih.gov',
         'server_path'     : '/nuccoreERROR/CP045701.2',
     }
-# end def
 
 
 # === Test classes ===
@@ -56,8 +52,6 @@ class TestInsistentHttpsGet:
         except RequestFailError as err:
             err_msg = '`insistent_https` raised an exception {}'.format(err)
             assert False, err_msg
-        # end try
-    # end def
 
     def test_correct_params_with_args(self, correct_params_with_args: dict):
         try:
@@ -69,8 +63,6 @@ class TestInsistentHttpsGet:
         except RequestFailError as err:
             err_msg = '`insistent_https` raised an exception {}'.format(err)
             assert False, err_msg
-        # end try
-    # end def
 
 
     def test_incorrect_params1(self, incorrect_params1: dict):
@@ -79,8 +71,6 @@ class TestInsistentHttpsGet:
                 server=incorrect_params1['server'],
                 server_path=incorrect_params1['server_path'],
             )
-        # end with
-    # end def
 
     def test_incorrect_params2(self, incorrect_params2: dict):
         with pytest.raises(RequestFailError):
@@ -88,6 +78,3 @@ class TestInsistentHttpsGet:
                 server=incorrect_params2['server'],
                 server_path=incorrect_params2['server_path'],
             )
-        # end with
-    # end def
-# end class

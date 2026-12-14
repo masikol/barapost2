@@ -33,7 +33,6 @@ class ReaderWrapper(object):
         #     raise FileNotFoundError(
         #         f'File `{file_path}` does not exist.'
         #     )
-        # # end if
 
         # TODO: do we really need to assign these vars to self. fields?
         # They are used in the __init__ only
@@ -64,7 +63,6 @@ class ReaderWrapper(object):
             )
             logger.warning('Ignoring the `max_seq_len` parameter.')
             self.max_seq_len = -1
-        # end if
 
         if self.packet_mode not in (PACKET_MODE_0, PACKET_MODE_1):
             logger.warning(
@@ -74,7 +72,6 @@ class ReaderWrapper(object):
                 )
             )
             self.packet_mode = PACKET_MODE_0
-        # end if
 
         # TODO: RELEASE: catch StopIteration? Or we will handle this at the arg parsing stage?
         curr_file_path = next(iter(file_paths))
@@ -122,8 +119,6 @@ class ReaderWrapper(object):
         else:
             err_msg = self._make_invalid_file_type_err_msg(curr_file_path)
             raise ValueError(err_msg)
-        # end if
-    # end def
 
     def _validate_positive_integer(self,
                                    value : int,
@@ -131,8 +126,6 @@ class ReaderWrapper(object):
                                    allow_minus_one : bool = False):
         if value < 0 and not (allow_minus_one and value == -1):
             raise ValueError(f'`{name}` must be a positive integer. Received `{name}`=`{value}`')
-        # end if
-    # end def
 
     def _make_invalid_file_type_err_msg(self, file_path : str):
         file_type = fs.get_hts_file_type(file_path)
@@ -145,18 +138,13 @@ class ReaderWrapper(object):
             file_type,
             ', '.join(allowed_extensions)
         )
-    # end def
 
     def __next__(self) -> Generator[MutableSequence[HTSRecord], None, None]:
         return next(self.reader)
-    # end def
 
     def __enter__(self) -> FileReader:
         self.reader.open()
         return self.reader
-    # end def
 
     def __exit__(self, type, value, traceback):
         self.reader.close()
-    # end def
-# end class

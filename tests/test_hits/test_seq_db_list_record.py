@@ -18,7 +18,6 @@ def some_record() -> SeqDbListRecord:
         hit_count=2,
         replicons_checked=False
     )
-# end def
 
 @pytest.fixture
 def some_align_result() -> AlignResult:
@@ -34,7 +33,6 @@ def some_align_result() -> AlignResult:
         avg_quality=6.8,
         accuracy=98.7
     )
-# end def
 
 
 class TestSeqDbListRecord:
@@ -50,7 +48,6 @@ class TestSeqDbListRecord:
         ) + '\n'
         observed = some_record.to_tsv_row()
         assert observed == expected
-    # end def
 
 
     def test_from_tsv_row(self):
@@ -70,7 +67,6 @@ class TestSeqDbListRecord:
         )
         observed = SeqDbListRecord.from_tsv_row(some_tsv_row)
         assert observed == observed, str(observed) + '\n' + str(expected)
-    # end def
 
     def test_increment_default(self, some_record : SeqDbListRecord):
         some_record.hit_count = 5
@@ -80,7 +76,6 @@ class TestSeqDbListRecord:
         observed = some_record.hit_count
 
         assert observed == expected
-    # end def
 
     def test_increment(self, some_record : SeqDbListRecord):
         some_record.hit_count = 5
@@ -91,7 +86,6 @@ class TestSeqDbListRecord:
         observed = some_record.hit_count
 
         assert observed == expected
-    # end def
 
     def test_from_align_result(self,
                                some_align_result : AlignResult):
@@ -100,5 +94,3 @@ class TestSeqDbListRecord:
         assert record.record_name == SOME_RECORD_NAME
         assert record.hit_count == 1
         assert record.replicons_checked == False
-    # end def
-# end class

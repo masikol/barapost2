@@ -20,7 +20,6 @@ class FastaWriter(FileWriter):
             ext
         )
         self.line_width = line_width
-    # end def
 
     def _write_single_record(self,
                              sec_record : Fasta,
@@ -30,22 +29,16 @@ class FastaWriter(FileWriter):
             seq = sec_record.seq
         else:
             seq = self._split_seq_into_lines(sec_record.seq)
-        # end if
         out_file_handle.write(f'{seq}\n')
-    # end def
 
     def _split_seq_into_lines(self, seq : str) -> str:
         seq_len, line_width = len(seq), self.line_width
         n_lines = seq_len // self.line_width
         if seq_len % self.line_width != 0:
             n_lines += 1
-        # end if
         lines = [None] * n_lines
         start = 0
         for i in range(n_lines):
             lines[i] = seq[start : start + line_width]
             start += line_width
-        # end for
         return '\n'.join(lines)
-    # end def
-# end class

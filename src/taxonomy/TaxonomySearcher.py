@@ -38,22 +38,17 @@ class TaxonomySearcher:
                     logging.error(logging_str)
                     logging.error('Exitting')
                     sys.exit(1)
-                # end if
                 tax_id, taxonomy = None, None # reset just in case
                 time.sleep(sleep_time)
             else:
                 error = False
-            # end while
-        # end while
         return taxonomy
-    # end def
 
 
     def _acc2tax_id(self, accession_number : str) -> int:
         elink_response = self._make_elink_request(accession_number)
         tax_id = self._try_parse_taxid(elink_response, accession_number)
         return tax_id
-    # end def
 
     def _make_elink_request(self, accession_number : str) -> str:
         elink_response = insistent_https(
@@ -69,7 +64,6 @@ class TaxonomySearcher:
             accession_number=accession_number
         )
         return elink_response
-    # end def
 
     def _try_parse_taxid(self,
                          elink_response : str,
@@ -84,9 +78,7 @@ class TaxonomySearcher:
                 .format(accession_number, err)
             logging.error(logging_str)
             raise TaxonomyParseError
-        # end try
         return tax_id
-    # end def
 
     def _parse_taxid(self, elink_response : str) -> str:
         # Example of an elink_response: 
@@ -111,7 +103,6 @@ class TaxonomySearcher:
         response_dict = json.loads(elink_response)
         tax_ids = response_dict['linksets'][0]['linksetdbs'][0]['links']
         return next(iter(tax_ids))
-    # end def
 
 
     def tax_id2taxonomy(self,
@@ -120,7 +111,6 @@ class TaxonomySearcher:
         esummary_response = self._make_esummary_request(tax_id)
         taxonomy = self._try_parse_taxonomy(esummary_response, accession_number)
         return taxonomy
-    # end def
 
     def _make_esummary_request(self, tax_id : int) -> str:
         esummary_response = insistent_https(
@@ -134,7 +124,6 @@ class TaxonomySearcher:
             request_for='Esummary page of the taxonomy db for taxid `{}`'.format(tax_id),
         )
         return esummary_response
-    # end def
 
     def _try_parse_taxonomy(self,
                             esummary_response : str,
@@ -149,12 +138,9 @@ class TaxonomySearcher:
             else:
                 logging_str = 'Error: cannot parse taxonomy for sequence `{}`: {}' \
                     .format(accession_number, err)
-            # end for
             logging.error(logging_str)
             raise TaxonomyParseError
-        # end try
         return taxonomy
-    # end def
 
     def _parse_taxonomy(self,
                         esummary_response : str,
@@ -175,8 +161,6 @@ class TaxonomySearcher:
             rank = tax_elem.findall('./Rank')[0].text.strip()
             if rank in tax_dict:
                 tax_dict[rank] = tax_elem.findall('./ScientificName')[0].text.strip()
-            # end if
-        # end for
 
         seq_taxonomy = SeqTaxonomy(
             seq_id=accession_number,
@@ -191,7 +175,6 @@ class TaxonomySearcher:
             Species=tax_dict['species']
         )
         return seq_taxonomy
-    # end def
 
     def _make_all_ncbi_ranks(self):
         ranks = list(reversed(RANKS_SORTED_DESCENDING))
@@ -202,5 +185,3 @@ class TaxonomySearcher:
                 ranks
             )
         )
-    # end def
-# end class

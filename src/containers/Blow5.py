@@ -8,14 +8,10 @@ class Blow5(HTSRecord):
 
     def __init__(self, record : dict) -> None:
         self.record = record.copy()
-    # end def
 
     def __str__(self) -> str:
         return f'record : {self.record}'
-    # end def
 
     def __repr__(self) -> str:
         return f'Blow5(record={self.record!r})'
-    # end def
-# end class
 

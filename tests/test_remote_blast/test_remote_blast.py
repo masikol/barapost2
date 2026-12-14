@@ -35,7 +35,6 @@ class TestRemoteBlast:
             result = remote_blast.retrieve_results(request_id, wait_time)
         except berr.BlastError as err:
             assert False, f'Error in test_basic_remote_blast: {err}'
-        # end try
 
         assert len(result) == 3
         assert type(
@@ -62,7 +61,6 @@ class TestRemoteBlast:
             )
         )
         assert first_align_result.hit_accession is None
-    # end def
 
 
     def test_remote_blast_no_hits(self,
@@ -80,9 +78,7 @@ class TestRemoteBlast:
         request_id, wait_time = remote_blast.submit_remote_blast(packet)
         with pytest.raises(berr.BlastError) as excinfo:
             remote_blast.retrieve_results(request_id, wait_time)
-        # end with
         assert excinfo.value.code == berr.ACTION_NO_HITS
-    # end def
 
 
     def test_remote_blast_expired(self,
@@ -102,7 +98,4 @@ class TestRemoteBlast:
         wait_time = 1
         with pytest.raises(berr.BlastError) as excinfo:
             remote_blast.retrieve_results(requiest_id, wait_time)
-        # end with
         assert excinfo.value.code == berr.ACTION_RESEND
-    # end def
-# end class

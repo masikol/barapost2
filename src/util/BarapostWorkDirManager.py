@@ -28,7 +28,6 @@ class BarapostWorkDirManager:
             work_dirpath
         )
         self._init_work_subdirs()
-    # end def
 
     def _init_work_subdirs(self):
         dir_paths = (
@@ -39,9 +38,6 @@ class BarapostWorkDirManager:
         for dir_path in dir_paths:
             if not os.path.isdir(dir_path):
                 os.makedirs(dir_path)
-            # end if
-        # end for
-    # end def
 
 
     def make_classification_dir_path(self) -> str:
@@ -49,14 +45,12 @@ class BarapostWorkDirManager:
             self.work_dirpath,
             'classification'
         )
-    # end def
 
     def make_tmp_dir_path(self) -> str:
         return os.path.join(
             self.work_dirpath,
             'tmp'
         )
-    # end def
 
     def make_classification_fpath(self, input_hts_fpath : str) -> str:
         classif_hash = self.make_classif_hash(input_hts_fpath)
@@ -64,13 +58,11 @@ class BarapostWorkDirManager:
             self.make_classification_dir_path(),
             '{}.tsv'.format(classif_hash)
         )
-    # end def
 
     def make_classif_hash(self, input_hts_fpath : str) -> str:
         return hashlib.md5(
             input_hts_fpath.encode('utf-8')
         ).hexdigest()
-    # end def
 
     def count_classification_records(self, input_hts_fpath : str) -> int:
         classif_fpath = self.make_classification_fpath(
@@ -78,17 +70,13 @@ class BarapostWorkDirManager:
         )
         if not os.path.isfile(classif_fpath):
             return 0
-        # end if
         with open(classif_fpath, 'rt') as input_handle:
             n_lines = len(input_handle.readlines())
-        # end with
         count = n_lines - 2 # minus comment and minus header
         if count > 0:
             return count
         else:
             return 0
-        # end if
-    # end def
 
     def remove_workdir_files(self):
         classification_dirpath = self.make_classification_dir_path()
@@ -97,8 +85,6 @@ class BarapostWorkDirManager:
             if os.path.isdir(dirpath):
                 logging.info('Emptying directory: `{}`...'.format(dirpath))
                 fs.empty_dir(dirpath)
-            # end if
-        # end for
 
         files_to_rm = (
             os.path.join(self.work_dirpath, SEQDB_DB_FILE_NAME),
@@ -108,10 +94,7 @@ class BarapostWorkDirManager:
             if os.path.isfile(fpath):
                 logging.info('Removing file: `{}`...'.format(fpath))
                 os.unlink(fpath)
-            # end if
-        # end for
         logging.info('Old results have been deleted.')
-    # end def
 
     def archive_workdir_files(self):
         archive_dirpath = self.make_archive_dirpath()
@@ -121,7 +104,6 @@ class BarapostWorkDirManager:
         self._archive_taxonomy_file(archive_dirpath)
         self._empty_blast_tmp_dir()
         return archive_dirpath
-    # end def
 
     def make_archive_dirpath(self):
         time_str = humane_time() \
@@ -143,8 +125,6 @@ class BarapostWorkDirManager:
                 if not os.path.isdir(complex_archive_dirpath):
                     archive_dirpath = complex_archive_dirpath
                     break
-                # end if
-            # end for
             if complex_archive_dirpath != archive_dirpath:
                 logging.critical('Error: cannot archive classification directory')
                 logging.critical(
@@ -152,10 +132,7 @@ class BarapostWorkDirManager:
                         .format(big_number)
                 )
                 sys.exit(1)
-            # end if
-        # end if
         return archive_dirpath
-    # end def
 
     def _archive_classification_dir(self, archive_dirpath : str):
         classification_dirpath = self.make_classification_dir_path()
@@ -198,12 +175,9 @@ class BarapostWorkDirManager:
                     )
                 )
                 os.rename(fpath, dest_fpath)
-            # end if
-        # end for
         logging.info('Archivation is completed.')
 
         return classif_archive_dirpath
-    # end def
 
     def _archive_seq_db_list_file(self, archive_dirpath : str):
         seq_db_list_fpath = os.path.join(self.work_dirpath, SEQDB_DB_FILE_NAME)
@@ -219,8 +193,6 @@ class BarapostWorkDirManager:
             )
             fs.gzip_file(seq_db_list_fpath, dest_fpath)
             os.unlink(seq_db_list_fpath)
-        # end if
-    # end def
 
     def _archive_taxonomy_file(self, archive_dirpath : str):
         taxonomy_fpath = os.path.join(self.work_dirpath, TAX_DB_FILE_NAME)
@@ -236,15 +208,12 @@ class BarapostWorkDirManager:
             )
             fs.gzip_file(taxonomy_fpath, dest_fpath)
             os.unlink(taxonomy_fpath)
-        # end if
-    # end def
 
     def _empty_blast_tmp_dir(self):
         tmp_dirpath = self.make_tmp_dir_path()
         logging.info('Emptying temporary directory: `{}`...'.format(tmp_dirpath))
         fs.empty_dir(tmp_dirpath)
         logging.info('Done.')
-    # end def
 
 
     def make_tmp_remote_blast_fpath(self, input_hts_fpath : str) -> str:
@@ -253,7 +222,6 @@ class BarapostWorkDirManager:
             self.make_tmp_dir_path(),
             '{}_tmp.json'.format(classif_hash)
         )
-    # end def
 
     def write_tmp_remote_blast_file(self,
                                     request_id : str,
@@ -272,33 +240,25 @@ class BarapostWorkDirManager:
                 tmp_data,
                 output_handle
             )
-        # end with
-    # end def
 
     def load_tmp_remote_blast_file(self,
                                    input_hts_fpath : str) -> dict:
         tmp_fpath = self.make_tmp_remote_blast_fpath(input_hts_fpath)
         if not os.path.exists(tmp_fpath):
             return None
-        # end if
         with open(tmp_fpath, 'rt') as input_handle:
             tmp_data = json.load(input_handle)
-        # end with
 
         # Don't load if full input file paths do not match
         if tmp_data['fpath'] != input_hts_fpath:
             return None
-        # end if
         return tmp_data
-    # end def
 
     def rm_tmp_remote_blast_file(self,
                                  input_hts_fpath : str):
         tmp_fpath = self.make_tmp_remote_blast_fpath(input_hts_fpath)
         if os.path.exists(tmp_fpath):
             os.unlink(tmp_fpath)
-        # end if
-    # end def
 
 
     def write_classification_header(self, input_hts_fpath : str):
@@ -311,6 +271,3 @@ class BarapostWorkDirManager:
             output_handle.write(
                 AlignResult.get_header_str()
             )
-        # end with
-    # end def
-# end class

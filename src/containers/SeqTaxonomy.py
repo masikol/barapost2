@@ -33,7 +33,6 @@ class SeqTaxonomy:
         self.Family   = Family
         self.Genus    = Genus
         self.Species  = Species
-    # end def
 
     @classmethod
     def from_tsv_row(cls,
@@ -58,7 +57,6 @@ class SeqTaxonomy:
             Genus=split_row[8],
             Species=split_row[9],
         )
-    # end def
 
     @classmethod
     def from_own_seq_tax_str(cls,
@@ -76,7 +74,6 @@ class SeqTaxonomy:
         rank, tax_name = cls._infer_own_seq_rank_and_tax_name(split_row)
         if tax_name is None:
             tax_name = seq_id
-        # end if
 
         return SeqTaxonomy(
             seq_id=seq_id,
@@ -90,7 +87,6 @@ class SeqTaxonomy:
             Genus=split_row[5],
             Species=split_row[6],
         )
-    # end def
 
     @classmethod
     def _infer_own_seq_rank_and_tax_name(cls, split_row : Sequence[str]) -> str:
@@ -103,10 +99,7 @@ class SeqTaxonomy:
         for rank, tax_name in zip(ranks, own_seq_names):
             if tax_name is not None:
                 return rank, tax_name
-            # end if
-        # end def
         return None, None
-    # end def
 
     @classmethod
     def from_arbitrary_label(cls, seq_id : str, label : str) -> 'SeqTaxonomy':
@@ -122,7 +115,6 @@ class SeqTaxonomy:
             Genus=None,
             Species=None,
         )
-    # end def
 
     def to_tsv_row(self, sep : str = TAXONOMY_SEP) -> str:
         values = map(
@@ -141,7 +133,6 @@ class SeqTaxonomy:
             )
         )
         return '{}\n'.format(sep.join(values))
-    # end def
 
 
     def is_empty(self) -> bool:
@@ -159,7 +150,6 @@ class SeqTaxonomy:
                 )
             )
         )
-    # end def
 
 
     def __eq__(self, other) -> bool:
@@ -173,7 +163,6 @@ class SeqTaxonomy:
                and self.Family   == other.Family \
                and self.Genus    == other.Genus \
                and self.Species  == other.Species
-    # end def
 
     def __str__(self) -> str:
         return 'seq_id : `{}`, ' \
@@ -198,10 +187,7 @@ class SeqTaxonomy:
                    self.Genus,
                    self.Species
                )
-    # end def
 
     # Mind: __str__ uses colons, but Mishania's __repr__ use '=' chars
     def __repr__(self) -> str:
         return 'SeqTaxonomy(\n{}\n)'.format(self.__str__())
-    # end def
-# end class

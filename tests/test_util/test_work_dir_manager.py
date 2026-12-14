@@ -26,7 +26,6 @@ def some_workdir() -> str:
         'data',
         'test_workdir'
     )
-# end def
 
 @pytest.fixture
 def some_fasta_fpath() -> str:
@@ -34,7 +33,6 @@ def some_fasta_fpath() -> str:
         os.path.dirname(__file__),
         'hot_seqs.fasta'
     )
-# end def
 
 @pytest.fixture
 def another_fasta_fpath() -> str:
@@ -42,7 +40,6 @@ def another_fasta_fpath() -> str:
         '{}_2'.format(os.path.dirname(__file__)),
         'hot_seqs.fasta'
     )
-# end def
 
 @pytest.fixture
 def yet_another_fasta_fpath() -> str:
@@ -50,7 +47,6 @@ def yet_another_fasta_fpath() -> str:
         os.path.dirname(__file__),
         'hard_seqs.fasta'
     )
-# end def
 
 
 @pytest.fixture
@@ -60,7 +56,6 @@ def intact_workdir_path() -> str:
         'data',
         'intact_workdir'
     )
-# end def
 
 @pytest.fixture
 def intact_workdir_copy_path() -> str:
@@ -69,21 +64,18 @@ def intact_workdir_copy_path() -> str:
         'data',
         'intact_workdir_copy'
     )
-# end def
 
 @pytest.fixture
 def input_hts_fpath_1() -> str:
     # The path is intentionally hardcoded so that
     #   the test will work on Windows
     return '/tmp/query_corona_seq.fasta'
-# end def
 
 @pytest.fixture
 def input_hts_fpath_2() -> str:
     # The path is intentionally hardcoded so that
     #   the test will work on Windows
     return '/tmp/some_seqs.fastq.gz'
-# end def
 
 
 @pytest.fixture
@@ -92,13 +84,11 @@ def some_fasta_packet() -> Sequence[Fasta]:
         Fasta('hot_seqs_1', 'CATGCTGATGCGAGTTGCAC'),
         Fasta('hot_seqs_2', 'ACTATGCTGATCGAGTCGTAGTC'),
     )
-# end def
 
 
 @pytest.fixture
 def some_request_id() -> str:
     return 'RUH38726876'
-# end def
 
 # <<< Fixtures <<<
 
@@ -110,21 +100,18 @@ class TestWorkDirManager:
         expected = os.path.join(some_workdir, 'classification')
         observed = manager.make_classification_dir_path()
         assert observed == expected
-    # end def
 
     def test_make_tmp_dir_path(self, some_workdir : str):
         manager = BarapostWorkDirManager(some_workdir)
         expected = os.path.join(some_workdir, 'tmp')
         observed = manager.make_tmp_dir_path()
         assert observed == expected
-    # end def
 
     def test_subdirs_exist(self, some_workdir : str):
         manager = BarapostWorkDirManager(some_workdir)
         assert os.path.isdir(some_workdir)
         assert os.path.isdir(manager.make_classification_dir_path())
         assert os.path.isdir(manager.make_tmp_dir_path())
-    # end def
 
 
     def test_make_classif_fpath_ident_paths(self,
@@ -134,7 +121,6 @@ class TestWorkDirManager:
         path_1 = manager.make_classification_fpath(some_fasta_fpath)
         path_2 = manager.make_classification_fpath(some_fasta_fpath)
         assert path_1 == path_2
-    # end def
 
     def test_make_classif_fpath_ident_basenames(self,
                                                 some_workdir : str,
@@ -144,7 +130,6 @@ class TestWorkDirManager:
         path_1 = manager.make_classification_fpath(some_fasta_fpath)
         path_2 = manager.make_classification_fpath(another_fasta_fpath)
         assert path_1 != path_2
-    # end def
 
     def test_make_classif_fpath_different_paths(self,
                                                 some_workdir : str,
@@ -154,7 +139,6 @@ class TestWorkDirManager:
         path_1 = manager.make_classification_fpath(some_fasta_fpath)
         path_2 = manager.make_classification_fpath(yet_another_fasta_fpath)
         assert path_1 != path_2
-    # end def
 
 
     def test_make_tmp_blast_fpath_ident_paths(self,
@@ -164,7 +148,6 @@ class TestWorkDirManager:
         path_1 = manager.make_tmp_remote_blast_fpath(some_fasta_fpath)
         path_2 = manager.make_tmp_remote_blast_fpath(some_fasta_fpath)
         assert path_1 == path_2
-    # end def
 
     def test_make_tmp_blast_fpath_ident_basenames(self,
                                                   some_workdir : str,
@@ -174,7 +157,6 @@ class TestWorkDirManager:
         path_1 = manager.make_tmp_remote_blast_fpath(some_fasta_fpath)
         path_2 = manager.make_tmp_remote_blast_fpath(another_fasta_fpath)
         assert path_1 != path_2
-    # end def
 
     def test_make_tmp_blast_fpath_different_paths(self,
                                                   some_workdir : str,
@@ -184,7 +166,6 @@ class TestWorkDirManager:
         path_1 = manager.make_tmp_remote_blast_fpath(some_fasta_fpath)
         path_2 = manager.make_tmp_remote_blast_fpath(yet_another_fasta_fpath)
         assert path_1 != path_2
-    # end def
 
 
 
@@ -198,7 +179,6 @@ class TestWorkDirManager:
             random_path
         )
         assert observed_record_count == expected_record_count
-    # end def
 
     def test_count_classif_records_single(self,
                                           intact_workdir_path : str,
@@ -210,7 +190,6 @@ class TestWorkDirManager:
             input_hts_fpath_1
         )
         assert observed_record_count == expected_record_count
-    # end def
 
     def test_count_classif_records_multiple(self,
                                             intact_workdir_path : str,
@@ -222,7 +201,6 @@ class TestWorkDirManager:
             input_hts_fpath_2
         )
         assert observed_record_count == expected_record_count
-    # end def
 
 
     # def test_empty_old_run_dirs(self,
@@ -230,7 +208,6 @@ class TestWorkDirManager:
     #                             intact_workdir_copy_path : str):
     #     if os.path.isdir(intact_workdir_copy_path):
     #         shutil.rmtree(intact_workdir_copy_path)
-    #     # end if
     #     shutil.copytree(intact_workdir_path, intact_workdir_copy_path)
 
     #     manager = BarapostWorkDirManager(intact_workdir_copy_path)
@@ -251,7 +228,6 @@ class TestWorkDirManager:
     #     assert num_files_tmp_dir == 0
 
     #     shutil.rmtree(intact_workdir_copy_path)
-    # # end def
 
 
     def test_rm_tmp_remote_blast_file(self,
@@ -260,7 +236,6 @@ class TestWorkDirManager:
                                       input_hts_fpath_1 : str):
         if os.path.isdir(intact_workdir_copy_path):
             shutil.rmtree(intact_workdir_copy_path)
-        # end if
         shutil.copytree(intact_workdir_path, intact_workdir_copy_path)
 
         manager = BarapostWorkDirManager(intact_workdir_copy_path)
@@ -271,7 +246,6 @@ class TestWorkDirManager:
         assert not os.path.isfile(tmp_file_path)
 
         shutil.rmtree(intact_workdir_copy_path)
-    # end def
 
     def test_write_tmp_remote_blast_file(self,
                                     intact_workdir_path : str,
@@ -281,7 +255,6 @@ class TestWorkDirManager:
                                     some_request_id : str):
         if os.path.isdir(intact_workdir_copy_path):
             shutil.rmtree(intact_workdir_copy_path)
-        # end if
         shutil.copytree(intact_workdir_path, intact_workdir_copy_path)
 
         manager = BarapostWorkDirManager(intact_workdir_copy_path)
@@ -295,7 +268,6 @@ class TestWorkDirManager:
         assert os.path.isfile(tmp_file_path)
 
         shutil.rmtree(intact_workdir_copy_path)
-    # end def
 
     def test_load_nonextant_tmp_remote_blast_file(self,
                                                   intact_workdir_path : str,
@@ -303,7 +275,6 @@ class TestWorkDirManager:
                                                   input_hts_fpath_1 : str):
         if os.path.isdir(intact_workdir_copy_path):
             shutil.rmtree(intact_workdir_copy_path)
-        # end if
         shutil.copytree(intact_workdir_path, intact_workdir_copy_path)
 
         missing_hts_fpath = '{}_ODD'.format(input_hts_fpath_1)
@@ -315,7 +286,6 @@ class TestWorkDirManager:
         assert tmp_data is None
 
         shutil.rmtree(intact_workdir_copy_path)
-    # end def
 
     def test_load_extant_tmp_remote_blast_file(self,
                                                intact_workdir_path : str,
@@ -323,7 +293,6 @@ class TestWorkDirManager:
                                                input_hts_fpath_1 : str):
         if os.path.isdir(intact_workdir_copy_path):
             shutil.rmtree(intact_workdir_copy_path)
-        # end if
         shutil.copytree(intact_workdir_path, intact_workdir_copy_path)
 
         manager = BarapostWorkDirManager(intact_workdir_copy_path)
@@ -337,7 +306,6 @@ class TestWorkDirManager:
         assert 'quality_dict' in tmp_data.keys()
 
         shutil.rmtree(intact_workdir_copy_path)
-    # end def
 
 
     def test_make_classif_archive_dirpath(self,
@@ -345,7 +313,6 @@ class TestWorkDirManager:
                                           intact_workdir_copy_path : str):
         if os.path.isdir(intact_workdir_copy_path):
             shutil.rmtree(intact_workdir_copy_path)
-        # end if
         shutil.copytree(intact_workdir_path, intact_workdir_copy_path)
 
         manager = BarapostWorkDirManager(intact_workdir_copy_path)
@@ -359,7 +326,6 @@ class TestWorkDirManager:
         )
 
         shutil.rmtree(intact_workdir_copy_path)
-    # end def
 
 
     def test_archive_workdir_files(self,
@@ -367,7 +333,6 @@ class TestWorkDirManager:
                                         intact_workdir_copy_path : str):
         if os.path.isdir(intact_workdir_copy_path):
             shutil.rmtree(intact_workdir_copy_path)
-        # end if
         shutil.copytree(intact_workdir_path, intact_workdir_copy_path)
 
         manager = BarapostWorkDirManager(intact_workdir_copy_path)
@@ -392,7 +357,6 @@ class TestWorkDirManager:
         )
         for fpath in fpaths_to_check:
             assert os.path.isfile(fpath)
-        # end for
 
         num_tmp_files = len(
             glob.glob(
@@ -402,7 +366,6 @@ class TestWorkDirManager:
         assert num_tmp_files == 0
 
         shutil.rmtree(intact_workdir_copy_path)
-    # end def
 
 
     def test_write_classification_header(self,
@@ -411,7 +374,6 @@ class TestWorkDirManager:
                                          input_hts_fpath_1 : str):
         if os.path.isdir(intact_workdir_copy_path):
             shutil.rmtree(intact_workdir_copy_path)
-        # end if
         shutil.copytree(intact_workdir_path, intact_workdir_copy_path)
 
         manager = BarapostWorkDirManager(intact_workdir_copy_path)
@@ -420,13 +382,10 @@ class TestWorkDirManager:
         classif_fpath = manager.make_classification_fpath(input_hts_fpath_1)
         with open(classif_fpath, 'rt') as input_handle:
             lines = input_handle.readlines()
-        # end with
 
         assert len(lines) == 2
         assert lines[0].startswith(CLASSIF_COMMENT_CHAR)
         assert len(lines[1].split(CLASSIF_COLUMN_SEP)) == len(AlignResult.__slots__)
 
         shutil.rmtree(intact_workdir_copy_path)
-    # end def
 
-# end class

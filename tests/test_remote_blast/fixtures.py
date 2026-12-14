@@ -21,10 +21,7 @@ def read_first_fasta_seq(input_fpath : str) -> Fasta:
         for container_packet in input_handle:
             result_container = next(iter(container_packet))
             break
-        # end of
-    # end with
     return result_container
-# end def
 
 # <<< Auxiliary functions <<<
 
@@ -38,9 +35,7 @@ def tmp_outdir() -> str:
     )
     if not os.path.isdir(tmp_outdir_path):
         os.makedirs(tmp_outdir_path)
-    # end if
     return tmp_outdir_path
-# end def
 
 
 @pytest.fixture(scope='session')
@@ -51,7 +46,6 @@ def query_seq_1() -> Fasta:
         'query_corona_seq.fasta'
     )
     return read_first_fasta_seq(input_file_path)
-# end def
 
 
 @pytest.fixture(scope='session')
@@ -62,7 +56,6 @@ def query_seq_2() -> Fasta:
         '52a41318-f8b9-4d61-a21f-4a907f107973.fasta'
     )
     return read_first_fasta_seq(input_file_path)
-# end def
 
 
 @pytest.fixture(scope='session')
@@ -73,16 +66,13 @@ def query_seq_3() -> Fasta:
         '711bf04d-20f5-4418-9712-16168ef98999.fasta'
     )
     return read_first_fasta_seq(input_file_path)
-# end def
 
 
 @pytest.fixture(scope='session')
 def test_organisms() -> Sequence[str]:
     return ['561879', '2697049']
-# end def
 
 
 @pytest.fixture(scope='session')
 def invalid_request_id():
     return 'T0000000000'
-# end def

@@ -35,7 +35,6 @@ class ProberArgs:
         self.blast_algorithm    = blast_algorithm
         self.organisms          = organisms
         self.phred_offset       = phred_offset
-    # end def
 
     def __str__(self) -> str:
         return f'''
@@ -48,7 +47,6 @@ class ProberArgs:
     blast_algorithm:    {self.blast_algorithm},
     organisms:          {self.organisms},
     phred_offset:       {self.phred_offset}.\n'''
-        # end def
 
     def __repr__(self):
         return f'''ProberArgs(
@@ -62,8 +60,6 @@ class ProberArgs:
     organisms={self.organisms!r},
     phred_offset={self.phred_offset!r}
 )'''
-    # end def
-# end class
 
 
 class ProberArgsParser:
@@ -93,7 +89,6 @@ class ProberArgsParser:
                 'phred_offset'
             )
         )
-    # end def
 
     def _parse_raw_args(self) -> argparse.Namespace:
         # TODO RELEASE: add description, epilog
@@ -176,17 +171,14 @@ class ProberArgsParser:
         if args.version:
             sys.stderr.write('{}\n'.format(__version__))
             sys.exit(0)
-        # end if
 
         return args
-    # end def
 
     def _parse_input_fpaths(self,
                             raw_args : argparse.Namespace) -> Sequence[str]:
         input_fpaths = raw_args.input_files
         if raw_args.indir is not None:
             input_fpaths = input_fpaths + self._parse_indir_argument(raw_args)
-        # end if
         input_fpaths = sorted(
             frozenset(
                 map(os.path.abspath, input_fpaths)
@@ -196,16 +188,12 @@ class ProberArgsParser:
             if not os.path.isfile(fpath):
                 sys.stderr.write('Error: file `{}` does not exits\n'.format(fpath))
                 sys.exit(1)
-            # end if
-        # end for
         if len(input_fpaths) == 0:
             sys.stderr.write('Error: no input files detected\n')
             sys.stderr.write('Please specify them as positional arguments\n')
             sys.stderr.write('  or using the `-d` option.\n')
             sys.exit(1)
-        # end if
         return input_fpaths
-    # end def
 
     def _parse_indir_argument(self,
                               raw_args : argparse.Namespace) -> Sequence[str]:
@@ -213,7 +201,6 @@ class ProberArgsParser:
         if not os.path.isdir(indir_path):
             sys.stderr.write('Error: directory `{}` does not exits\n'.format(indir_path))
             sys.exit(1)
-        # end if
 
         all_indir_fpaths = glob.iglob(
             os.path.join(indir_path, '*')
@@ -223,11 +210,9 @@ class ProberArgsParser:
             all_indir_fpaths
         ))
         return hts_indir_fpaths
-    # end def
 
     def _parse_outdir_arg(self, raw_args : argparse.Namespace) -> str:
         return os.path.abspath(raw_args.outdir)
-    # end def
 
     def _parse_int_gt0_arg(self,
                            raw_args : argparse.Namespace,
@@ -235,13 +220,11 @@ class ProberArgsParser:
         arg_value = getattr(raw_args, arg_name, None)
         if arg_value is None:
             return None
-        # end if
 
         try:
             arg_value_int = int(arg_value)
             if arg_value_int < 1:
                 raise ValueError
-            # end if
         except ValueError:
             err_msg = (
                 'Error: {} value is invalid: "{}". '
@@ -249,10 +232,8 @@ class ProberArgsParser:
             ).format(arg_name, arg_value)
             sys.stderr.write(err_msg)
             sys.exit(1)
-        # end try
 
         return arg_value_int
-    # end def
 
     def _parse_packet_mode(self, raw_args : argparse.Namespace) -> str:
         packet_mode = raw_args.packet_mode
@@ -270,9 +251,7 @@ class ProberArgsParser:
             ).format(packet_mode, allowed_str)
             sys.stderr.write(msg)
             sys.exit(1)
-        # end if
         return packet_mode
-    # end def
 
 
     def _parse_blast_algorithm(self, raw_args : argparse.Namespace) -> str:
@@ -293,19 +272,15 @@ class ProberArgsParser:
             ).format(algorithm_key, allowed_str)
             sys.stderr.write(msg)
             sys.exit(1)
-        # end try
 
         return blast_algorithm
-    # end def
 
     def _parse_organisms(self, raw_args : argparse.Namespace) -> Sequence[str]:
         taxids = raw_args.organisms
         if taxids is None or len(taxids) == 0:
             return taxids
-        # end if
         self._validate_taxids(taxids)
         return taxids
-    # end def
 
     def _validate_taxids(self, taxids):
         numeric_pattern = re.compile(r'[1-9][0-9]*')
@@ -315,8 +290,6 @@ class ProberArgsParser:
                     'Error: invalid TaxID: "{}". It must be an integer.\n'.format(taxid)
                 )
                 sys.exit(1)
-            # end if
-        # end for
 
         sys.stderr.write('Verifying TaxIDs\n')
         tax_searcher = TaxonomySearcher()
@@ -333,7 +306,3 @@ class ProberArgsParser:
                 sys.exit(1)
             else:
                 sys.stderr.write('  {} - {}\n'.format(taxid, taxonomy.tax_name))
-            # end for
-        # end for
-    # end def
-# end class

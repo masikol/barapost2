@@ -9,24 +9,20 @@ from src.taxonomy.TaxonomySearcher import TaxonomySearcher
 @pytest.fixture
 def accession_number_1() -> str:
     return 'CP045701.2' # GenBank
-# end def
 
 @pytest.fixture
 def accession_number_2() -> str:
     return 'NZ_CP045701.2' # RefSeq
-# end def
 
 @pytest.fixture
 def accession_number_3() -> str:
     # A sequence with taxid 286, which is not at the species rank, but on the genus rank
     return 'MW857984.1'
-# end def
 
 @pytest.fixture
 def accession_number_4() -> str:
     # A sequence with taxid 2, which is at the domain (aka superkingdom) rank
     return 'HH944705.1'
-# end def
 
 
 # === Test classes ===
@@ -46,7 +42,6 @@ class TestTaxonomySearcher:
         assert seq_taxonomy.Family   == 'Pseudomonadaceae'
         assert seq_taxonomy.Genus    == 'Pseudomonas'
         assert seq_taxonomy.Species  == 'Pseudomonas brassicacearum'
-    # end def
 
     def test_case_2(self, accession_number_2):
         tax_searcher = TaxonomySearcher()
@@ -61,7 +56,6 @@ class TestTaxonomySearcher:
         assert seq_taxonomy.Family   == 'Pseudomonadaceae'
         assert seq_taxonomy.Genus    == 'Pseudomonas'
         assert seq_taxonomy.Species  == 'Pseudomonas brassicacearum'
-    # end def
 
     def test_case_3(self, accession_number_3):
         tax_searcher = TaxonomySearcher()
@@ -76,7 +70,6 @@ class TestTaxonomySearcher:
         assert seq_taxonomy.Family   == 'Pseudomonadaceae'
         assert seq_taxonomy.Genus    == 'Pseudomonas'
         assert seq_taxonomy.Species  == None
-    # end def
 
     def test_case_4(self, accession_number_4):
         tax_searcher = TaxonomySearcher()
@@ -91,5 +84,3 @@ class TestTaxonomySearcher:
         assert seq_taxonomy.Family   == None
         assert seq_taxonomy.Genus    == None
         assert seq_taxonomy.Species  == None
-    # end def
-# end def

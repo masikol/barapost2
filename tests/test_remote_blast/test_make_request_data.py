@@ -47,7 +47,6 @@ class TestMakeRequestData:
         )
         for k in payload_required_keys:
             assert k in request_data['payload']
-        # end for
 
         assert 'email' in request_data['payload']
         assert 'tool' in request_data['payload']
@@ -55,7 +54,6 @@ class TestMakeRequestData:
         assert request_data['payload']['tool'] == TOOL_NAME
 
         assert 'Content-Type' in request_data['headers']
-    # end def
 
 
     def test_request_payload_data_organisms(self,
@@ -77,5 +75,3 @@ class TestMakeRequestData:
         assert int(request_data['payload']['NUM_ORG']) == 2
         assert request_data['payload']['EQ_MENU'] == test_organisms[0]
         assert request_data['payload']['EQ_MENU1'] == test_organisms[1]
-    # end def
-# end class

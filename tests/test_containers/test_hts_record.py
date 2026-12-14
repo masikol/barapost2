@@ -21,7 +21,6 @@ def some_fasta_record() -> Fasta:
         header=RANDOM_HEADER,
         seq=RANDOM_SEQ
     )
-# end def
 
 @pytest.fixture
 def some_fastq_record() -> Fastq:
@@ -31,7 +30,6 @@ def some_fastq_record() -> Fastq:
         comment='+',
         quality='7' * len(RANDOM_SEQ)
     )
-# end def
 
 
 @pytest.fixture
@@ -45,9 +43,7 @@ def some_pod5_record() -> Pod5:
     )
     with DatasetReader(pod5_fpath) as input_handle:
         record = next(iter(input_handle.reads()))
-    # end def
     return Pod5(record=record)
-# end def
 
 
 @pytest.fixture
@@ -61,33 +57,26 @@ def some_fast5_record() -> Fast5:
     )
     with get_fast5_file(fast5_fpath) as input_handle:
         record = next(iter(input_handle.get_reads()))
-    # end def
     return Fast5(record=record)
-# end def
 
 
 class TestHTSRecord:
 
     def test_get_seq_id_fasta(self, some_fasta_record : Fasta):
         assert some_fasta_record.get_seq_id() == RANDOM_HEADER
-    # end def
 
     def test_get_seq_id_fastq(self, some_fastq_record : Fastq):
         assert some_fastq_record.get_seq_id() == RANDOM_HEADER
-    # end def
 
     def test_get_seq_id_pod5(self, some_pod5_record : Pod5):
         # Got directly from the file
         expected = 'c018e0f4-2cf9-4b36-8961-751cc03d8dd5'
         obtained = some_pod5_record.get_seq_id()
         assert obtained == expected
-    # end def
 
     def test_get_seq_id_fast5(self, some_fast5_record : Fast5):
         # Got directly from the file
         expected = '00001da1-4ebb-4ce6-9128-d050d3696fcc'
         obtained = some_fast5_record.get_seq_id()
         assert obtained == expected
-    # end def
 
-# end def

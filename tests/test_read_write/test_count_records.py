@@ -24,10 +24,8 @@ class TestCountRecordsInCurrFile:
         )
         with reader as input_handle:
             observed_record_count = input_handle._count_records_in_curr_file()
-        # end def
 
         assert observed_record_count == expected_record_count
-    # end def
 
     def test_gzipped_fasta(self, some_gzipped_fasta_fpath : str):
         expected_record_count = 7
@@ -37,10 +35,8 @@ class TestCountRecordsInCurrFile:
         )
         with reader as input_handle:
             observed_record_count = input_handle._count_records_in_curr_file()
-        # end def
 
         assert observed_record_count == expected_record_count
-    # end def
 
     def test_plain_fastq(self, some_plain_fastq_fpath : str):
         expected_record_count = 7
@@ -50,10 +46,8 @@ class TestCountRecordsInCurrFile:
         )
         with reader as input_handle:
             observed_record_count = input_handle._count_records_in_curr_file()
-        # end def
 
         assert observed_record_count == expected_record_count
-    # end def
 
     def test_gzipped_fastq(self, some_gzipped_fastq_fpath : str):
         expected_record_count = 7
@@ -63,10 +57,8 @@ class TestCountRecordsInCurrFile:
         )
         with reader as input_handle:
             observed_record_count = input_handle._count_records_in_curr_file()
-        # end def
 
         assert observed_record_count == expected_record_count
-    # end def
 
     def test_fast5(self, some_fast5_fpath : str):
         expected_record_count = 4
@@ -76,10 +68,8 @@ class TestCountRecordsInCurrFile:
         )
         with reader as input_handle:
             observed_record_count = input_handle._count_records_in_curr_file()
-        # end def
 
         assert observed_record_count == expected_record_count
-    # end def
 
     def test_fast5(self, some_pod5_fpath : str):
         expected_record_count = 4
@@ -89,8 +79,5 @@ class TestCountRecordsInCurrFile:
         )
         with reader as input_handle:
             observed_record_count = input_handle._count_records_in_curr_file()
-        # end def
 
         assert observed_record_count == expected_record_count
-    # end def
-# end class

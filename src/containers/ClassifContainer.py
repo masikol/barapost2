@@ -9,5 +9,3 @@ class ClassifContainer:
     def __init__(self, record : HTSRecord, label : str):
         self.record = record
         self.label = label
-    # end def
-# end class

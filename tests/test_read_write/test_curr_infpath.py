@@ -33,8 +33,6 @@ class TestCurrInfpath:
             assert input_handle.get_curr_infpath() == some_gzipped_fasta_fpath
             _ = next(packer_iterator)
             assert input_handle.get_curr_infpath() == some_gzipped_fasta_fpath
-        # end with
-    # end def
 
     def test_curr_infpath_is_multiple(self,
                                       some_plain_fasta_fpath : str,
@@ -61,8 +59,6 @@ class TestCurrInfpath:
             assert input_handle.get_curr_infpath() == some_gzipped_fasta_fpath
             _ = next(packer_iterator)
             assert input_handle.get_curr_infpath() == some_gzipped_fasta_fpath
-        # end with
-    # end def
 
     def test_curr_infpath_n_first_skip(self,
                                        some_plain_fasta_fpath : str,
@@ -86,6 +82,3 @@ class TestCurrInfpath:
             assert input_handle.get_curr_infpath() == some_gzipped_fasta_fpath
             _ = next(packer_iterator)
             assert input_handle.get_curr_infpath() == some_gzipped_fasta_fpath
-        # end with
-    # end def
-# end class

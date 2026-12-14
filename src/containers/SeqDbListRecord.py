@@ -26,12 +26,10 @@ class SeqDbListRecord:
         self.record_name       = record_name
         self.hit_count         = hit_count
         self.replicons_checked = replicons_checked
-    # end def
 
 
     def increment(self, value : int = 1) -> None:
         self.hit_count += value
-    # end def
 
 
     def to_tsv_row(self) -> str:
@@ -45,7 +43,6 @@ class SeqDbListRecord:
             )
         )
         return '{}\n'.format(SEP.join(values))
-    # end def
 
 
     @classmethod
@@ -65,7 +62,6 @@ class SeqDbListRecord:
             hits_count = int(split_row[2].strip())
             if hits_count < 0:
                 raise ValueError
-            # end if
         except ValueError as err:
             logging.critical(
                 'Error: cannot parse hit count for the line with accession {}' \
@@ -73,7 +69,6 @@ class SeqDbListRecord:
             )
             logging.critical(str(err))
             sys.exit(1)
-        # end try
 
         return SeqDbListRecord(
             accession=split_row[0].strip(),
@@ -81,7 +76,6 @@ class SeqDbListRecord:
             hit_count=hits_count,
             replicons_checked=replicons_checked
         )
-    # end def
 
 
     @classmethod
@@ -93,7 +87,6 @@ class SeqDbListRecord:
             hit_count=1,
             replicons_checked=False
         )
-    # end def
 
 
     def __eq__(self, other : object) -> bool:
@@ -106,7 +99,6 @@ class SeqDbListRecord:
            and self.record_name       == other.record_name \
            and self.hit_count         == other.hit_count \
            and self.replicons_checked == other.replicons_checked
-    # end def
 
 
     def __str__(self) -> str:
@@ -115,7 +107,6 @@ accession:         {self.accession},
 record_name:       {self.record_name},
 hit_count:         {self.hit_count},
 replicons_checked: {self.replicons_checked}.\n'''
-    # end def
 
     def __repr__(self) -> str:
         return f'''SeqDbListRecord(
@@ -124,5 +115,3 @@ replicons_checked: {self.replicons_checked}.\n'''
     hit_count={self.hit_count!r},
     replicons_checked={self.replicons_checked!r}
 )'''
-    # end def
-# end class

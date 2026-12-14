@@ -30,7 +30,6 @@ class RemoteBlast:
         self.blast_algorithm = blast_algorithm
         self.organisms = organisms
         self.output_dirpath = output_dirpath
-    # end def
 
 
     def submit_remote_blast(self, packet : Sequence[HTSRecord]) -> (str, int):
@@ -44,7 +43,6 @@ class RemoteBlast:
         )
         request_id, wait_time = self._parse_rid_rtoe(submission_response)
         return request_id, wait_time
-    # end def
 
     def _make_BLAST_PUT_request_data(self,
                                      packet : Sequence[HTSRecord]) -> dict:
@@ -77,12 +75,10 @@ class RemoteBlast:
         payload_dict['MEGABLAST'] = ''
         if 'megablast' in self.blast_algorithm.lower():
             payload_dict['MEGABLAST'] = 'on'
-        # end if
 
         if AUTHOR_EMAIL != '':
             payload_dict['email'] = AUTHOR_EMAIL # author's email
             payload_dict['tool'] = TOOL_NAME
-        # end if
 
         # TODO: LATER: just nt? and other dbs?
         # `nt` database slices:
@@ -91,7 +87,6 @@ class RemoteBlast:
             payload_dict[
                 'EQ_MENU{}'.format(i if i > 0 else '')
             ] = org
-        # end for
         payload_dict['NUM_ORG'] = str(len(self.organisms))
 
         return {
@@ -100,11 +95,9 @@ class RemoteBlast:
                 'Content-Type' : 'application/x-www-form-urlencoded',
             },
         }
-    # end def
 
     def _make_fasta_str(self, header : str, seq : str) -> str:
         return '>{}\n{}\n'.format(header, seq)
-    # end def
 
     def _parse_rid_rtoe(self, submission_response : str) -> (str, int):
         try:
@@ -117,14 +110,11 @@ class RemoteBlast:
             request_denial_response_fpath = self._make_denial_response_fpath()
             with open(request_denial_response_fpath, 'w') as out_handle:
                 out_handle.write(submission_response)
-            # end with
             logging.error('Seems, the NCBI has denied your request')
             logging.error('Response is in file `{}`'.format(request_denial_response_fpath))
             raise berr.BlastError(berr.ACTION_SPLIT_AND_RESEND)
-        # end try
 
         return request_id, wait_time
-    # end def
 
     def _make_denial_response_fpath(self) -> str:
         return os.path.join(
@@ -133,7 +123,6 @@ class RemoteBlast:
                 time.strftime('%Y%m%d_%H%M%S', time.localtime())
             )
         )
-    # end def
 
 
     def retrieve_results(self,
@@ -142,7 +131,6 @@ class RemoteBlast:
         self._wait_till_job_is_ready(request_id, wait_time)
         blast_result = self._request_results(request_id)
         return blast_result
-    # end def
 
     def _wait_till_job_is_ready(self, request_id : str, wait_time : int):
         # TODO: simplify the method
@@ -179,7 +167,6 @@ class RemoteBlast:
                     time.sleep(more_wait_time // num_dots_printed)
                     sys.stderr.write('.')
                     sys.stderr.flush()
-                # end for
                 sys.stderr.write('(requesting)')
                 sys.stderr.flush()
                 continue
@@ -192,7 +179,6 @@ class RemoteBlast:
                 if "ThereAreHits=yes" in job_status_response:
                     for i in range(15, 0, -5):
                         sys.stderr.write('-' * i + '\n')
-                    # end for
                     logging.info('There are hits!')
                     # TODO: LATER: Retrieve human-readable text and put it into result directory ???
                 elif "ThereAreHits=no" in job_status_response:
@@ -206,7 +192,6 @@ class RemoteBlast:
                             .format(request_id)
                     )
                     raise berr.BlastError(berr.ACTION_SPLIT_AND_RESEND)
-                # end if
 
             elif job_status == 'UNKNOWN':
                 # Job expired
@@ -230,9 +215,6 @@ class RemoteBlast:
                         .format(request_id, job_status)
                 )
                 raise berr.BlastError(berr.ACTION_PANIC)
-            # end if
-        # end while
-    # end def
 
     def _wait_estimated_time(self, wait_time : int):
         # wait_time can be zero at the very beginning of resumption
@@ -252,8 +234,6 @@ class RemoteBlast:
                 '{} seconds have passed. Checking if the alignment is ready...' \
                     .format(wait_time + extra_seconds)
             )
-        # end if
-    # end def
 
     def _make_job_status_request_data(self, request_id : str) -> dict:
         # Example:
@@ -269,7 +249,6 @@ class RemoteBlast:
                 'Content-Type' : 'application/x-www-form-urlencoded',
             },
         }
-    # end def
 
     def _parse_job_status(self,
                           job_status_response : str,
@@ -280,10 +259,8 @@ class RemoteBlast:
             err_message = 'Cannot parse job status for request {}'.format(request_id)
             logging.error(err_message)
             raise berr.BlastError(berr.ACTION_RESEND, err_message)
-        # end if
         job_status = re_search_result.group(1).upper()
         return job_status
-    # end def
 
     def _request_results(self, request_id : str) -> AlignResultDict:
         logging.info('Retrieving results...')
@@ -296,7 +273,6 @@ class RemoteBlast:
             headers=request_data['headers']
         )
         return self._parse_blast_results(blast_results_raw)
-    # end def
 
     def _make_retrieve_request_data(self, request_id : str) -> dict:
         # Example:
@@ -313,7 +289,6 @@ class RemoteBlast:
                 'Content-Type' : 'application/x-www-form-urlencoded',
             },
         }
-    # end def
 
     def _parse_blast_results(self,
                              blast_results_raw : str) -> AlignResultDict:
@@ -327,18 +302,14 @@ class RemoteBlast:
             )
             with open(error_fpath, 'wt') as out_handle:
                 out_handle.write(blast_results_raw)
-            # end with
             raise berr.BlastError(berr.ACTION_PANIC)
-        # end try
         return self._parse_alignments(result_dict)
-    # end def
 
     def _make_problematic_results_fpath(self) -> str:
         return os.path.join(
             self.output_dirpath,
             'problematic_raw_results.txt'
         )
-    # end def
 
     def _parse_alignments(self, result_dict : dict) -> AlignResultDict:
 
@@ -379,7 +350,6 @@ class RemoteBlast:
                         hit_name = description['sciname']
                     else:
                         hit_name = description['title']
-                    # end if
                     taxid = description['taxid']
 
                     hsp = next(iter(hit['hsps']))
@@ -404,15 +374,9 @@ class RemoteBlast:
                     i += 1
                     if i >= len(hits):
                         break
-                    # end if
                     next_hit = hits[i]
                     next_bit_score = next(iter(next_hit['hsps']))['bit_score']
-                # end while
-            # end if
             
             packet_align_results[query_id] = query_align_results
-        # end for
 
         return packet_align_results
-    # end def
-# end class

@@ -9,7 +9,6 @@ class Fast5Reader(FileReader):
 
     def _check_file_end(self, record : Fast5) -> bool:
         return False
-    # end def
 
 
     def _read_single_record(self) -> Fast5:
@@ -17,23 +16,17 @@ class Fast5Reader(FileReader):
             record = next(self.reader_iterator)
         except StopIteration:
             raise
-        # end try
         return Fast5(record=record)
-    # end def
 
 
     def open(self) -> None:
         self.reader = get_fast5_file(self._curr_file_path, mode='r')
         self.reader_iterator = iter(self.reader.get_reads())
-    # end def
 
 
     def close(self) -> None:
         self.reader.close()
-    # end def
 
     def _count_records_in_curr_file(self) -> int:
         f5 = get_fast5_file(self._curr_file_path, mode='r')
         return len(f5.get_read_ids())
-    # end def
-# end class

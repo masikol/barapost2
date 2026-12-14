@@ -19,16 +19,12 @@ class Blow5Writer(FileWriter):
         to_aux    = {key : from_record[key] for key in    to_aux.keys()}
 
         out_file_handle.write_record(to_record, to_aux)
-    # end def
 
     def _get_out_file_path(self, label : str, index : str) -> str:
         return os.path.join(
             self.outdir_path,
             f'{label}_{index}.{self.ext}'
         )
-    # end def
 
     def _open_new_outfile(self, outfpath : str) -> s5.Open:
         return s5.Open(outfpath, 'w')
-    # end def
-# end class

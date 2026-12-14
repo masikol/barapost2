@@ -42,7 +42,6 @@ class AlignResult:
         self.evalue           = evalue
         self.avg_quality      = avg_quality
         self.accuracy         = accuracy
-    # end def
 
 
     @classmethod
@@ -61,7 +60,6 @@ class AlignResult:
             avg_quality=None,
             accuracy=None
         )
-    # end def
 
 
     def __str__(self):
@@ -76,7 +74,6 @@ gaps:             {self.gaps},
 evalue:           {self.evalue},
 avg_quality:      {self.avg_quality},
 accuracy:         {self.accuracy}.\n'''
-    # end def
 
     def __repr__(self):
         return f'''AlignResult(
@@ -91,7 +88,6 @@ accuracy:         {self.accuracy}.\n'''
     avg_quality={self.avg_quality!r},
     accuracy={self.accuracy!r}
 )'''
-    # end def
 
     def to_tsv_row(self) -> str:
         values = map(
@@ -110,7 +106,6 @@ accuracy:         {self.accuracy}.\n'''
             )
         )
         return '{}\n'.format(SEP.join(values))
-    # end def
 
 
     def to_console_summary(self) -> str:
@@ -147,16 +142,13 @@ accuracy:         {self.accuracy}.\n'''
                     )
                 )
             )
-        # end if
 
         if not self.avg_quality is None:
             output_str += sep \
                        + 'Average quality of the read is {:.2f}, i.e. accuracy is {}%;' \
                            .format(self.avg_quality, self.accuracy)
-        # end if
 
         return '{}\n'.format(output_str)
-    # end def
 
 
     @classmethod
@@ -164,7 +156,6 @@ accuracy:         {self.accuracy}.\n'''
         return SEP.join(
             AlignResult.__slots__,
         ) + '\n'
-    # end def
 
 
     def add_query_quality(self, query_quality : float):
@@ -176,8 +167,6 @@ accuracy:         {self.accuracy}.\n'''
                 100.0 - (100.0 * Q_to_pe(query_quality)),
                 2
             )
-        # end if
-    # end def
 
 
     @classmethod
@@ -187,5 +176,3 @@ accuracy:         {self.accuracy}.\n'''
         result_ar.hit_name += HIT_SEP + ar2.hit_name
         result_ar.hit_accession += HIT_SEP + ar2.hit_accession
         return result_ar
-    # end def
-# end class

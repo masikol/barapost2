@@ -27,13 +27,11 @@ class TestNFirstSkip:
 
         with reader as input_handle:
             single_packet = next(iter(input_handle))
-        # end with
 
         num_records_expected = 8 - n # 8 records in the test fasta file
         num_records_obtained = len(single_packet)
 
         assert num_records_obtained == num_records_expected
-    # end def
 
     def test_skip_eq_record_count(self,
                                   some_plain_fasta_fpath : str):
@@ -52,13 +50,11 @@ class TestNFirstSkip:
 
         with reader as input_handle:
             seq_packets = [p for p in input_handle]
-        # end with
 
         num_records_expected = 0
         num_records_obtained = len(seq_packets)
 
         assert num_records_obtained == num_records_expected
-    # end def
 
     def test_skip_gt_record_count(self,
                                   some_plain_fasta_fpath : str):
@@ -77,13 +73,11 @@ class TestNFirstSkip:
 
         with reader as input_handle:
             seq_packets = [p for p in input_handle]
-        # end with
 
         num_records_expected = 0
         num_records_obtained = len(seq_packets)
 
         assert num_records_obtained == num_records_expected
-    # end def
 
 
     def test_skip_eq_record_count_milti_file(self,
@@ -109,14 +103,11 @@ class TestNFirstSkip:
         with reader as input_handle:
             for seq_packet in input_handle:
                 packet_concatenated.extend(seq_packet)
-            # end for
-        # end with
 
         num_records_expected = 7 # total seq count in the second file
         num_records_obtained = len(packet_concatenated)
 
         assert num_records_obtained == num_records_expected
-    # end def
 
 
     def test_skip_two_first_files(self,
@@ -144,12 +135,8 @@ class TestNFirstSkip:
         with reader as input_handle:
             for seq_packet in input_handle:
                 packet_concatenated.extend(seq_packet)
-            # end for
-        # end with
 
         num_records_expected = 8 # total seq count in the third file
         num_records_obtained = len(packet_concatenated)
 
         assert num_records_obtained == num_records_expected
-    # end def
-# end def

@@ -18,5 +18,3 @@ class BlastError(Exception):
         self.args = (
             '{}: "{}"'.format(code, message),
         )
-    # end def
-# end class

@@ -40,7 +40,6 @@ class WriterWrapper(object):
                 # f'Invalid `_type_` argument: `{_type_}`. Allowed types: `fasta`, `fastq`, `pod5`, `fast5`, `blow5`, `slow5`.'
             )
 
-        # end if
         
         # TODO: LATER: implement POD5, BLOW5, SLOW5 compression
         # See pod5 and pyslow5 packages
@@ -48,14 +47,9 @@ class WriterWrapper(object):
         # if _gzip_ and _type_.lower() in ('pod5', 'fast5', 'blow5', 'slow5'):
         if _gzip_ and _type_.lower() in ('pod5', 'fast5'):
             logger.warning(f'Cannot gzip {_type_} data. Ignoring output compression.')
-        # end if
-    # end def
 
     def __enter__(self) -> FileWriter:
         return self.writer
-    # end def
 
     def __exit__(self, type, value, traceback):
         self.writer.close()
-    # end def
-# end class

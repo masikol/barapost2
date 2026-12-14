@@ -44,7 +44,6 @@ class ProberKernel:
         )
         self.taxonomy_manager = TaxonomyManager(args.output_dirpath)
         self.seq_db_list_manager = SeqDbListManager(args.output_dirpath)
-    # end def
 
 
     def run(self):
@@ -69,11 +68,7 @@ class ProberKernel:
                     # TODO: passing seq_reader is ugly.
                     #   Make it a class field?
                     self._classify_packet(packet, seq_reader)
-                # end for
-            # end with
-        # end for
         logging.info('The probing batch has been classified!')
-    # end def
 
     def _handle_previous_run(self) -> dict:
 
@@ -85,7 +80,6 @@ class ProberKernel:
         )
         if num_records_to_skip > 0:
             resume_action = self._ask_for_resumption()
-        # end if
 
         # _ask_for_resumption ensures that resume_action holds proper value
         if resume_action == ACTION_ARCHIVE:
@@ -109,10 +103,8 @@ class ProberKernel:
         elif resume_action == ACTION_EXIT:
             logging.info('Bye!')
             sys.exit(0)
-        # end if
 
         return n_first_skip_dict
-    # end def
 
     def _look_around(self) -> dict:
         n_first_skip_dict = dict()
@@ -131,11 +123,8 @@ class ProberKernel:
                 )
                 # Argument parsing ensures abspath here
                 n_first_skip_dict[input_fpath] = n_classified_seqs
-            # end if
-        # end for
 
         return n_first_skip_dict
-    # end def
 
     def _ask_for_resumption(self) -> ActionCode:
         # Function asks a user if he/she wants to resume the previous run.
@@ -180,13 +169,9 @@ class ProberKernel:
                     action_log = 'archive the old results and start from the beginning'
                 else:
                     action_log = 'exit now'
-                # end if
-                # end if
                 logging.info('You have chosen to {}.'.format(action_log))
-            # end if
 
         return resume
-    # end def
 
     def _retrieve_old_run_jobs(self, n_first_skip_dict : dict[str, int]):
         for input_fpath in self.args.input_fpaths:
@@ -195,7 +180,6 @@ class ProberKernel:
             )
             if tmp_data is None:
                 continue
-            # end if
             logging.info('Found saved data for file `{}`'.format(input_fpath))
             try:
                 align_results = self.remote_blast.retrieve_results(
@@ -218,7 +202,6 @@ class ProberKernel:
                     #   retrieved seqs would not be processed repeatedly
                     if not saved_input_fpath in n_first_skip_dict:
                         n_first_skip_dict[saved_input_fpath] = 0
-                    # end if
                     n_first_skip_dict[input_fpath] += tmp_data['packet_size']
                 elif err.code == berr.ACTION_RESEND:
                     pass # this old packet will be processed as usual
@@ -226,10 +209,6 @@ class ProberKernel:
                     pass # this old packet will be processed as usual
                 elif err.code == berr.ACTION_PANIC:
                     sys.exit(1)
-                # end if
-            # end try
-        # end for
-    # end def
 
 
     def _split_input_fpaths_by_type(self) -> Sequence[Sequence[str]]:
@@ -242,12 +221,9 @@ class ProberKernel:
         output_list = list()
         if len(fasta_fpaths) != 0:
             output_list.append(fasta_fpaths)
-        # end if
         if len(fastq_fpaths) != 0:
             output_list.append(fastq_fpaths)
-        # end if
         return output_list
-    # end def
 
 
     def _classify_packet(self,
@@ -289,11 +265,9 @@ class ProberKernel:
                 smaller_packets = self._split_packet_in_half(packet)
                 for smaller_packet in smaller_packets:
                     self._classify_packet(smaller_packet, seq_reader)
-                # end for
             elif err.code == berr.ACTION_PANIC:
                 logging.critical('Blast panic: exitting immediately!')
                 sys.exit(1)
-            # end if
         else:
             curr_input_fpath = seq_reader.get_curr_infpath()
             self._save_align_results_current_job(
@@ -302,8 +276,6 @@ class ProberKernel:
                 packet
             )
             self.work_dir_manager.rm_tmp_remote_blast_file(curr_input_fpath)
-        # end try
-    # end def
 
     def _save_align_results_current_job(self,
                                         align_results : AlignResultDict,
@@ -318,7 +290,6 @@ class ProberKernel:
             align_results,
             curr_input_fpath
         )
-    # end def
 
     def _save_align_results_old_job(self,
                                     align_results : AlignResultDict,
@@ -334,7 +305,6 @@ class ProberKernel:
             curr_input_fpath
         )
         n_first_skip_dict[curr_input_fpath] += len(align_results)
-    # end def
 
     def _save_align_results(self,
                             align_results : AlignResultDict,
@@ -344,14 +314,10 @@ class ProberKernel:
                 if not align_result.hit_accession is None:
                     self.taxonomy_manager.add_taxonomy(align_result.hit_accession)
                     self.seq_db_list_manager.add_seq_db_record(align_result)
-                # end if
                 sys.stderr.write(align_result.to_console_summary())
-            # end for
-        # end if
         self.seq_db_list_manager.rewrite_db()
         self.taxonomy_manager.rewrite_taxonomy_file()
         self._save_classif_results(align_results, curr_input_fpath)
-    # end def
 
     def _add_quality_to_align_results(self,
                                       align_results : AlignResultDict,
@@ -366,16 +332,13 @@ class ProberKernel:
                         align_result_list
                     )
                 )
-            # end for
         except KeyError:
             logging.critical(
                 'Fatal error: quality not found in quality_dict. ' \
                 'Error code: `_add_quality_to_align_results.1`'
             )
             sys.exit(1)
-        # end try
         return align_results
-    # end def
 
     def _save_classif_results(self,
                               align_results : AlignResultDict,
@@ -388,7 +351,6 @@ class ProberKernel:
         )
         if classif_record_count < 1:
             self.work_dir_manager.write_classification_header(curr_input_fpath)
-        # end if
         with open(classif_fpath, 'at') as output_handle:
             for align_result_list in align_results.values():
                 merged_align_result = reduce(
@@ -398,9 +360,6 @@ class ProberKernel:
                 output_handle.write(
                     merged_align_result.to_tsv_row()
                 )
-            # end for
-        # end with
-    # end def
 
     def _make_empty_align_results(self,
                                   packet : SeqPacket) -> AlignResultDict:
@@ -413,7 +372,6 @@ class ProberKernel:
                 ]
                 for sr in packet
         }
-    # end def
 
     def _split_packet_in_half(self,
                               packet : SeqPacket) -> Sequence[SeqPacket]:
@@ -446,24 +404,17 @@ class ProberKernel:
             logging.warning('Cannot split packet: it is empty')
             # TODO: or raise an exception?
             return tuple()
-        # end if
         return smaller_packets
-    # end def
 
     def _calculate_half_packet_len(self, old_packet_len : int) -> int:
         new_packet_size = old_packet_len // 2
         if old_packet_len % 2 != 0:
             new_packet_size += 1
-        # end if
         return new_packet_size
-    # end def
 
     def _calculate_half_seq_len(self, seq_record : HTSRecord) -> int:
         old_seq_len = len(seq_record.get_seq())
         new_seq_len = old_seq_len // 2
         if old_seq_len % 2 != 0:
             new_seq_len += 1
-        # end if
         return new_seq_len
-    # end def
-# end class

@@ -16,4 +16,3 @@ def simplify_read_id(read_id : str) -> str:
         return read_id.partition(' ')[0]
     else:
         return srch_ont_read.group(1)
-# end def

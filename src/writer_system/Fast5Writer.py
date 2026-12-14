@@ -15,16 +15,12 @@ class Fast5Writer(FileWriter):
                              seq_record : Fast5,
                              out_file_handle : MultiFast5File):
         out_file_handle.add_existing_read(seq_record.record)
-    # end def
 
     def _get_out_file_path(self, label : str, index : str) -> str:
         return os.path.join(
             self.outdir_path,
             f'{label}_{index}.{self.ext}'
         )
-    # end def
 
     def _open_new_outfile(self, outfpath : str) -> MultiFast5File:
         return MultiFast5File(outfpath, mode='w')
-    # end def
-# end class

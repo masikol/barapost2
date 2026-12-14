@@ -17,7 +17,6 @@ def some_fasta_record() -> Fasta:
         header=RANDOM_HEADER,
         seq=RANDOM_SEQ
     )
-# end def
 
 @pytest.fixture
 def some_fastq_record() -> Fastq:
@@ -27,7 +26,6 @@ def some_fastq_record() -> Fastq:
         comment='+',
         quality='#' * len(RANDOM_SEQ)
     )
-# end def
 
 
 class TestPruneSeqsFasta:
@@ -45,7 +43,6 @@ class TestPruneSeqsFasta:
         )
 
         assert observed == expected
-    # end def
 
     def test_prune_seq_equal(self, some_fasta_record : Fasta):
         # Tests src.util.prune_seq.prune_seq
@@ -60,7 +57,6 @@ class TestPruneSeqsFasta:
         )
 
         assert observed == expected
-    # end def
 
 
     def test_prune_seq_shorter(self, some_fasta_record : Fasta):
@@ -76,8 +72,6 @@ class TestPruneSeqsFasta:
         )
 
         assert observed == expected
-    # end def
-# end class
 
 
 class TestPruneSeqsFastq:
@@ -101,7 +95,6 @@ class TestPruneSeqsFastq:
         expected_qual_len = old_qual_len
         observed_qual_len = len(pruned_record.quality)
         assert observed_qual_len == expected_qual_len
-    # end def
 
     def test_prune_seq_equal(self, some_fastq_record : Fastq):
         # Tests src.util.prune_seq.prune_seq
@@ -120,7 +113,6 @@ class TestPruneSeqsFastq:
         expected_qual_len = old_qual_len
         observed_qual_len = len(pruned_record.quality)
         assert observed_qual_len == expected_qual_len
-    # end def
 
 
     def test_prune_seq_shorter(self, some_fastq_record : Fastq):
@@ -143,5 +135,3 @@ class TestPruneSeqsFastq:
         expected_qual_len = new_qual_len
         observed_qual_len = len(pruned_record.quality)
         assert observed_qual_len == expected_qual_len
-    # end def
-# end class

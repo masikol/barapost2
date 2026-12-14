@@ -17,7 +17,6 @@ from src.config.taxonomy import TAXONOMY_SEP, \
 
 def _is_not_taxonomy_comment_line(string : str) -> bool:
     return is_comment_line(string, COMMENT_CHAR)
-# end def
 
 
 class TaxonomyManager:
@@ -33,9 +32,7 @@ class TaxonomyManager:
            or os.path.getsize(self._db_fpath) == 0:
             self._init_tax_file()
             self.taxonomy_dict = dict()
-        # end if
         self.taxonomy_dict = self._read_taxonomy_dict()
-    # end def
 
     def _init_tax_file(self):
         with open(self._db_fpath, 'wt') as out_handle:
@@ -44,8 +41,6 @@ class TaxonomyManager:
                     TAXONOMY_SEP.join(TAXONOMY_COLNAMES)
                 )
             )
-        # end with
-    # end def
 
     def _read_taxonomy_dict(self) -> dict:
 
@@ -56,15 +51,12 @@ class TaxonomyManager:
                     input_handle.readlines()
                 )
             )[1:] # and skip the first (header) line
-        # end def
 
         taxonomy_dict = dict()
         for line in lines:
             seq_taxonomy = SeqTaxonomy.from_tsv_row(line.strip())
             taxonomy_dict[seq_taxonomy.seq_id] = seq_taxonomy
-        # end for
         return taxonomy_dict
-    # end def
 
 
     def add_taxonomy(self, seq_id : str, seq_taxonomy : SeqTaxonomy = None):
@@ -72,10 +64,7 @@ class TaxonomyManager:
         if seq_id_is_new:
             if seq_taxonomy is None:
                 seq_taxonomy = self._taxonomy_searcher.search_taxonomy(seq_id)
-            # end if
             self.taxonomy_dict[seq_id] = seq_taxonomy
-        # end if
-    # end def
 
     def rewrite_taxonomy_file(self):
         self._init_tax_file()
@@ -84,9 +73,6 @@ class TaxonomyManager:
                 out_handle.write(
                     seq_taxonomy.to_tsv_row()
                 )
-            # end for
-        # end with
-    # end def
 
     # TODO: move to some other class?
     def parse_own_seq_taxonomy(self,
@@ -130,10 +116,8 @@ class TaxonomyManager:
                 seq_id=seq_id,
                 label=taxonomy_str
             )
-        # end if
 
         return seq_taxonomy
-    # end def
 
 
     # TODO: LATER: add this function, but, uh, later; not sure about this
@@ -167,7 +151,6 @@ class TaxonomyManager:
     #             printlog_error("Just add taxonomy line for {} to file `{}`".format(acc, taxonomy_path))
     #             printlog_error("  and run the program again.")
     #             platf_depend_exit(1)
-    #         # end try
 
     #         # Find our line startingg with `acc`
     #         how_to_open = OPEN_FUNCS[is_gzipped(local_fasta)]
@@ -176,7 +159,6 @@ class TaxonomyManager:
     #             search_for = b">" + bytes(acc, 'ascii') + b" "
     #         else:
     #             search_for = ">{} ".format(acc)
-    #         # end if
 
     #         with how_to_open(local_fasta) as fasta_file:
     #             for line in fasta_file:
@@ -184,12 +166,6 @@ class TaxonomyManager:
     #                     seq_name = fmt_func(line).partition(' ')[2] # get name of the sequence
     #                     save_taxonomy_directly(taxonomy_path, acc, seq_name)
     #                     break
-    #                 # end if
-    #             # end for
-    #         # end with
     #     else:
     #         # Try to find taxonomy in NCBI
     #         download_taxonomy(acc, hit_def, taxonomy_path)
-    #     # end if
-    # # end def
-# end class

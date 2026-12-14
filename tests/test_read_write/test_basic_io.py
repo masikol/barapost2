@@ -45,8 +45,6 @@ class TestBasicIO:
             for packet in input_handle:
                 classified_packet = _mock_classify(packet)
                 output_handle.write(classified_packet)
-            # end for
-        # end with
 
         expected_outfpath = _make_expected_mock_outfpath(
             tmp_output_dir_path,
@@ -59,7 +57,6 @@ class TestBasicIO:
         expected_sum = util.md5_file_sum(some_plain_fasta_fpath)
         observed_sum = util.md5_file_sum(expected_outfpath)
         assert expected_sum == observed_sum
-    # end def
 
     def test_gzipped_fasta_io(self,
                               some_gzipped_fasta_fpath,
@@ -82,8 +79,6 @@ class TestBasicIO:
             for packet in input_handle:
                 classified_packet = _mock_classify(packet)
                 output_handle.write(classified_packet)
-            # end for
-        # end with)
 
         expected_outfpath = _make_expected_mock_outfpath(
             tmp_output_dir_path,
@@ -96,7 +91,6 @@ class TestBasicIO:
         expected_sum = util.md5_gzipped_file_sum(some_gzipped_fasta_fpath)
         observed_sum = util.md5_gzipped_file_sum(expected_outfpath)
         assert expected_sum == observed_sum
-    # end def
 
     def test_basic_fastq_io(self,
                             some_plain_fastq_fpath,
@@ -117,8 +111,6 @@ class TestBasicIO:
             for packet in input_handle:
                 classified_packet = _mock_classify(packet)
                 output_handle.write(classified_packet)
-            # end for
-        # end with)
 
         expected_outfpath = _make_expected_mock_outfpath(
             tmp_output_dir_path,
@@ -131,7 +123,6 @@ class TestBasicIO:
         expected_sum = util.md5_file_sum(some_plain_fastq_fpath)
         observed_sum = util.md5_file_sum(expected_outfpath)
         assert expected_sum == observed_sum
-    # end def
 
     def test_gzipped_fastq_io(self,
                               some_gzipped_fastq_fpath,
@@ -153,8 +144,6 @@ class TestBasicIO:
             for packet in input_handle:
                 classified_packet = _mock_classify(packet)
                 output_handle.write(classified_packet)
-            # end for
-        # end with)
 
         expected_outfpath = _make_expected_mock_outfpath(
             tmp_output_dir_path,
@@ -167,7 +156,6 @@ class TestBasicIO:
         expected_sum = util.md5_gzipped_file_sum(some_gzipped_fastq_fpath)
         observed_sum = util.md5_gzipped_file_sum(expected_outfpath)
         assert expected_sum == observed_sum
-    # end def
 
     def test_pod5_io(self,
                      some_pod5_fpath,
@@ -188,8 +176,6 @@ class TestBasicIO:
             for packet in input_handle:
                 classified_packet = _mock_classify(packet)
                 output_handle.write(classified_packet)
-            # end for
-        # end with)
 
         expected_outfpath = _make_expected_mock_outfpath(
             tmp_output_dir_path,
@@ -202,7 +188,6 @@ class TestBasicIO:
         expected_sum = util.md5_pod5_file(some_pod5_fpath)
         observed_sum = util.md5_pod5_file(expected_outfpath)
         assert expected_sum == observed_sum
-    # end def
 
     def test_fast5_io(self,
                       some_fast5_fpath,
@@ -226,12 +211,9 @@ class TestBasicIO:
             classified_packets = [
                 _mock_classify(packet) for packet in input_handle
             ]
-        # end with
         with writer as output_handle:
             for classified_packet in classified_packets:
                 output_handle.write(classified_packet)
-            # end for
-        # end with
 
         expected_outfpath = _make_expected_mock_outfpath(
             tmp_output_dir_path,
@@ -244,7 +226,6 @@ class TestBasicIO:
         expected_sum = util.md5_fast5_file(some_fast5_fpath)
         observed_sum = util.md5_fast5_file(expected_outfpath)
         assert expected_sum == observed_sum
-    # end def
 
 
     # TODO: LATER: S/BLOW5 is to be implemented later
@@ -274,8 +255,6 @@ class TestBasicIO:
     #         for packet in input_handle:
     #             classified_packet = _mock_classify(packet)
     #             output_handle.write(classified_packet)
-    #         # end for
-    #     # end with)
 
     #     expected_outfpath = _make_expected_mock_outfpath(
     #         tmp_output_dir_path,
@@ -288,8 +267,6 @@ class TestBasicIO:
     #     expected_sum = util.md5_file_sum(some_blow5_fpath)
     #     observed_sum = util.md5_file_sum(expected_outfpath)
     #     assert expected_sum == observed_sum
-    # # end def
-# end class
 
 
 def _mock_classify(seq_packet : Sequence[HTSRecord]) -> Sequence[ClassifContainer]:
@@ -299,14 +276,12 @@ def _mock_classify(seq_packet : Sequence[HTSRecord]) -> Sequence[ClassifContaine
             seq_packet
         )
     )
-# end def
 
 def _mock_classify_single(seq_record : HTSRecord) -> ClassifContainer:
     return ClassifContainer(
         record=seq_record,
         label='test'
     )
-# end def
 
 def _make_expected_mock_outfpath(outdir_path : str,
                                  label : str,
@@ -315,4 +290,3 @@ def _make_expected_mock_outfpath(outdir_path : str,
         outdir_path,
         '{}_0.{}'.format(label, extenstion)
     )
-# end def
